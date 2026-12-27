@@ -1,0 +1,12 @@
+.git
+.vercel
+.vscode
+.env
+.phpunit.result.cache
+.phpunit.cache
+node_modules
+vendor
+tests
+docs
+AGENTS.md
+README.md

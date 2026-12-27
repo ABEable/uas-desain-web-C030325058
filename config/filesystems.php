@@ -32,17 +32,18 @@ return [
 
         'local' => [
             'driver' => 'local',
-            'root' => storage_path('app/private'),
-            'serve' => true,
+            'root' => env('FILESYSTEM_LOCAL_ROOT', storage_path('app/private')),
+            'serve' => env('FILESYSTEM_LOCAL_SERVE', true),
             'throw' => false,
             'report' => false,
         ],
 
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            'root' => env('FILESYSTEM_PUBLIC_ROOT', storage_path('app/public')),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
+            'serve' => env('FILESYSTEM_PUBLIC_SERVE', false),
             'throw' => false,
             'report' => false,
         ],
