@@ -43,4 +43,10 @@ npm run build
 - Admin saja: CRUD pengguna dan role.
 - Dokumen tugas: [`docs/PRD.md`](docs/PRD.md) dan prompt di `docs/`.
 
-Tahap pembuatan akun/layanan Google Stitch, Supabase, GitHub, dan Vercel memerlukan akun pemilik proyek dan dilakukan terpisah.
+## Deploy Vercel
+
+- Produksi: <https://uas-desain-web-c030325058-ten.vercel.app>
+- Konfigurasi: [`vercel.json`](vercel.json) dan [`api/index.php`](api/index.php) memakai runtime komunitas `vercel-php@0.9.0` (PHP 8.5). `composer install` dijalankan otomatis oleh runtime saat build, sedangkan `public/build` di-commit agar aset Vite tersedia.
+- Database: karena filesystem Vercel read-only, `api/index.php` menyalin `database/seed.sqlite` ke `/tmp/database.sqlite` saat cold start. Perubahan data dari dashboard admin hanya bertahan selama instance serverless hidup; untuk produksi nyata gunakan database eksternal (mis. Supabase/PostgreSQL sesuai PRD).
+- Upload gambar pada Vercel disimpan di `/tmp/storage/public` dan disajikan lewat route `/storage/{path}`; file hilang saat instance dingin. Solusi permanen: pindahkan disk `public` ke Supabase Storage atau S3.
+- Deploy ulang dari komputer: `vercel link` (project `uas-desain-web-c030325058`) lalu `vercel deploy --prod --yes`.
