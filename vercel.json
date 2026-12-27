@@ -2,6 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "framework": null,
+  "outputDirectory": "public",
   "functions": {
     "api/index.php": {
       "runtime": "vercel-php@0.9.0",
@@ -20,7 +21,7 @@
     "APP_ENV": "production",
     "APP_DEBUG": "false",
     "APP_KEY": "base64:vf89e6L/hTYcFW5wDh5t81yNciJdr147jAvtWQAgxI4=",
-    "APP_URL": "https://uas-desain-web-c030325058.vercel.app",
+    "APP_URL": "https://uas-desain-web-c030325058-ten.vercel.app",
     "APP_LOCALE": "id",
     "APP_FALLBACK_LOCALE": "id",
     "APP_FAKER_LOCALE": "id_ID",
